@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Buddy Ma'am 🌹 | With Respect & Gratitude</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <style>
+    :root {
+      --rose-red: #e11d48;
+      --rose-pink: #ff5c8a;
+      --rose-soft: #ffb3c6;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --bg-dark: #110612;
+      --bg-deep: #1b0a1c;
+      --card-bg: rgba(255, 255, 255, 0.055);
+      --card-hover: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 179, 198, 0.18);
+      --text-main: #fff5f7;
+      --text-muted: #d8b8c9;
+      --gradient-rose: linear-gradient(135deg, #e11d48 0%, #ff5c8a 55%, #fb7185 100%);
+      --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      --gradient-text: linear-gradient(135deg, #ffb3c6 0%, #ff5c8a 50%, #fbbf24 100%);
+      --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+      --glow-rose: 0 12px 35px rgba(225, 29, 72, 0.3);
+      --glow-gold: 0 10px 30px rgba(251, 191, 36, 0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+    
+
+    body {
+      min-height: 100vh;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(225, 29, 72, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(251, 191, 36, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(255, 92, 138, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-deep) 55%, var(--bg-dark) 100%);
+      position: relative;
+    }
+
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 1100px);
+      background: rgba(17, 6, 18, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      padding: 11px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .logo .rose-dot { display: inline-block; animation: gentleSway 3s ease-in-out infinite; }
+    .logo span.accent { color: var(--rose-pink); }
+
+    .nav-links { display: flex; list-style: none; gap: 22px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+    .nav-links a:hover { color: #fff; text-shadow: 0 0 12px rgba(255, 92, 138, 0.8); }
+
+    .rose-pill-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(255, 92, 138, 0.4);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--rose-soft);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .rose-pill-nav:hover { transform: scale(1.06); background: rgba(225, 29, 72, 0.35); }
+
+    /* SHARED */
+    .section { position: relative; z-index: 1; width: min(92%, 1100px); margin: 0 auto; padding: 72px 0; }
+    .section-header { text-align: center; margin-bottom: 42px; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--rose-pink);
+      margin-bottom: 10px;
+    }
+    .section-title { font-family: var(--font-serif); font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1.2; margin-bottom: 10px; }
+    .section-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto; }
+    .gradient-text {
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn-primary { background: var(--gradient-rose); color: #fff; box-shadow: var(--glow-rose); }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 40px rgba(225, 29, 72, 0.45); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-3px); border-color: var(--rose-pink); }
+    .btn-gold { background: var(--gradient-gold); color: #2b1400; box-shadow: var(--glow-gold); }
+    .btn-gold:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 34px rgba(251, 191, 36, 0.4); }
+
+    /* HERO */
+    .hero { position: relative; z-index: 1; width: min(92%, 940px); margin: 0 auto; padding: 135px 0 55px; text-align: center; }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 50px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(255, 92, 138, 0.35);
+      color: var(--rose-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-rose-wrap {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 28px rgba(225, 29, 72, 0.55));
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: floatRose 4.2s ease-in-out infinite;
+    }
+    .hero-rose-wrap:hover { transform: scale(1.12) rotate(5deg); }
+    .hero-rose-halo {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.35) 0%, transparent 70%);
+      animation: pulseHalo 3s ease-in-out infinite;
+    }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4.3rem); line-height: 1.14; margin-bottom: 18px; }
+    .hero-subtitle { font-size: clamp(1.05rem, 2.2vw, 1.24rem); color: var(--text-muted); max-width: 700px; margin: 0 auto 34px; }
+    .hero-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .hero-note { font-family: var(--font-hand); font-size: 1.5rem; color: var(--gold-soft); opacity: 0.92; }
+
+    /* BADGES */
+    .badges-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 20px; }
+    .badge-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .badge-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .badge-card .icon { font-size: 2rem; margin-bottom: 8px; }
+    .badge-card h4 { font-family: var(--font-serif); font-size: 1.12rem; margin-bottom: 4px; }
+    .badge-card p { color: var(--text-muted); font-size: 0.88rem; }
+
+    /* FILTER & THOUGHTS */
+    .filter-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover, .tab-btn.active { background: var(--gradient-rose); color: #fff; border-color: transparent; box-shadow: var(--glow-rose); }
+
+    .thoughts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .thought-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .thought-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--rose-pink), var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .thought-card:hover { transform: translateY(-7px); background: var(--card-hover); border-color: rgba(255, 92, 138, 0.55); box-shadow: var(--glow-rose); }
+    .thought-card:hover::before { opacity: 1; }
+    .thought-icon { font-size: 1.9rem; color: var(--rose-pink); margin-bottom: 14px; }
+    .thought-title { font-family: var(--font-serif); font-size: 1.32rem; margin-bottom: 10px; color: #fff; }
+    .thought-text { color: var(--text-muted); font-size: 1rem; font-style: italic; line-height: 1.7; }
+    .thought-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      margin-top: 22px;
+    }
+    .thought-badge { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; color: var(--gold); }
+    .like-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+    .like-btn:hover, .like-btn.liked { color: #fff; background: rgba(225, 29, 72, 0.35); border-color: var(--rose-pink); transform: scale(1.06); }
+
+    /* SECRET CONTAINER */
+    .secret-container-wrap { max-width: 780px; margin: 0 auto; }
+    .secret-box {
+      background: linear-gradient(145deg, rgba(45, 13, 36, 0.85), rgba(22, 8, 25, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      border-radius: 30px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(225, 29, 72, 0.12);
+      overflow: hidden;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+    .secret-lock-screen { padding: 60px 28px; text-align: center; cursor: pointer; position: relative; }
+    .vault-emblem {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff5c8a, #9f1239 70%, #500724);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 38px rgba(255, 92, 138, 0.55), inset 0 4px 12px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: pulseLock 2.6s ease-in-out infinite;
+    }
+    .secret-lock-screen:hover .vault-emblem { transform: scale(1.1) rotate(-6deg); box-shadow: 0 0 55px rgba(251, 191, 36, 0.65); }
+    .secret-lock-screen h3 { font-family: var(--font-serif); font-size: 1.9rem; color: var(--gold-soft); margin-bottom: 10px; }
+    .secret-lock-screen p { color: var(--text-muted); max-width: 500px; margin: 0 auto 24px; }
+
+    .secret-content {
+      display: none;
+      padding: 46px 40px;
+      background: linear-gradient(180deg, #fffdf8 0%, #fff4f6 100%);
+      color: #2b1220;
+      animation: revealVault 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .secret-box.unlocked .secret-lock-screen { display: none; }
+    .secret-box.unlocked .secret-content { display: block; }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(225, 29, 72, 0.3);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .letter-label { font-size: 0.85rem; font-weight: 700; color: var(--rose-red); text-transform: uppercase; letter-spacing: 1.5px; }
+    .letter-date { font-size: 0.85rem; color: #7c4d63; font-style: italic; }
+    .letter-heading { font-family: var(--font-serif); font-size: 1.9rem; color: #881337; margin-bottom: 16px; }
+    .letter-body { font-family: var(--font-hand); font-size: 1.55rem; line-height: 1.62; color: #3a1829; }
+    .letter-body p { margin-bottom: 16px; }
+    .letter-highlight {
+      background: rgba(225, 29, 72, 0.08);
+      border-left: 4px solid var(--rose-red);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin: 20px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #881337;
+    }
+
+    /* 4 SHAYARI CARDS */
+    .shayari-block {
+      margin: 26px 0;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.06), rgba(251, 191, 36, 0.08));
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      border-radius: 18px;
+    }
+    .shayari-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: #9f1239;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+    .shayari-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .shayari-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(225, 29, 72, 0.16);
+      border-left: 4px solid var(--rose-red);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 6px 18px rgba(136, 19, 55, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .shayari-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.16);
+    }
+    .shayari-num {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #be123c;
+      background: rgba(225, 29, 72, 0.1);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .shayari-card p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: #4a152e;
+      margin-bottom: 0;
+    }
+
+    .letter-signature { margin-top: 26px; text-align: right; font-family: var(--font-hand); font-size: 1.7rem; color: #9f1239; }
+    .secret-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(225, 29, 72, 0.25);
+    }
+    .btn-letter-close {
+      background: rgba(136, 19, 55, 0.1);
+      color: #881337;
+      border: 1px solid rgba(136, 19, 55, 0.25);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-letter-close:hover { background: rgba(136, 19, 55, 0.2); }
+
+    /* ROSE BOUQUET & HAPPY JAR */
+    .interactive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
+    .panel-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+    }
+    .panel-card h3 { font-family: var(--font-serif); font-size: 1.55rem; margin-bottom: 8px; color: #fff; }
+    .panel-card .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 22px; }
+    .bouquet-stage {
+      min-height: 112px;
+      background: rgba(17, 6, 18, 0.45);
+      border: 1.5px dashed rgba(255, 92, 138, 0.35);
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .bloomed-rose {
+      font-size: 2rem;
+      display: inline-block;
+      animation: popBloom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      filter: drop-shadow(0 4px 10px rgba(225, 29, 72, 0.5));
+    }
+    .rose-reason {
+      min-height: 48px;
+      font-family: var(--font-hand);
+      font-size: 1.38rem;
+      color: var(--gold-soft);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rose-stats { font-size: 0.9rem; color: var(--rose-soft); margin-top: 12px; }
+
+    .jar-svg-wrap { width: 112px; height: 132px; margin: 0 auto 18px; cursor: pointer; transition: transform 0.25s ease; }
+    .jar-svg-wrap:hover { transform: scale(1.08) rotate(4deg); }
+    .jar-output {
+      min-height: 92px;
+      background: rgba(17, 6, 18, 0.48);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #ffe8ee;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* SMILE BANNER */
+    .smile-banner {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(255, 179, 198, 0.3);
+      border-radius: 30px;
+      padding: 46px 28px;
+      text-align: center;
+      box-shadow: var(--glow-rose);
+    }
+    .smile-banner h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 12px; }
+    .smile-banner p { color: var(--text-muted); max-width: 620px; margin: 0 auto 26px; font-size: 1.04rem; }
+    .smile-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .smile-status { margin-top: 18px; font-family: var(--font-hand); font-size: 1.55rem; color: var(--gold-soft); min-height: 36px; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(24, 9, 25, 0.95);
+      border: 1px solid rgba(255, 92, 138, 0.55);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 50px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+      text-align: center;
+      max-width: 90%;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* FOOTER */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 46px 20px 60px;
+      border-top: 1px solid rgba(255, 179, 198, 0.14);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .footer .roses-line { font-size: 1.5rem; margin-bottom: 10px; }
+    .footer strong { color: var(--rose-pink); }
+
+    @keyframes floatRose { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulseHalo { 0%, 100% { transform: scale(0.95); opacity: 0.7; } 50% { transform: scale(1.25); opacity: 1; } }
+    @keyframes pulseLock { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes gentleSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+    @keyframes revealVault { 0% { opacity: 0; transform: translateY(20px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes popBloom { 0% { opacity: 0; transform: scale(0) rotate(-35deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 112px; }
+      .secret-content { padding: 30px 22px; }
+      .letter-body { font-size: 1.35rem; }
+      .section { padding: 54px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="petalsCanvas"></canvas>
+
+  <nav class="navbar">
+    <div class="logo">
+      <span class="rose-dot">🌹</span>
+      <span>MyBuddy<span class="accent">Ma'am</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#thoughts">Thoughts</a></li>
+      <li><a href="#secret">Secret Box</a></li>
+      <li><a href="#roses">Rose Garden</a></li>
+    </ul>
+    <button class="rose-pill-nav" id="quickRoseBtn" title="Send a fresh rose to Ma'am">
+      🌹 <span id="navRoseCount">1</span>
+    </button>
+  </nav>
+
+  <header id="hero" class="hero">
+    <div class="badge-pill">
+      <i class="fa-solid fa-graduation-cap"></i> From Your Grateful Student • To My Favorite Mentor
+    </div>
+
+    <div class="hero-rose-wrap" id="heroRose" title="Tap this rose for a surprise!">
+      <div class="hero-rose-halo"></div>
+      <svg viewBox="0 0 120 120" width="110" height="110" aria-label="Glowing Rose">
+        <path d="M58 84 C36 80, 24 94, 28 104 C42 104, 54 96, 58 84 Z" fill="#15803d"/>
+        <path d="M62 84 C84 80, 96 94, 92 104 C78 104, 66 96, 62 84 Z" fill="#16a34a"/>
+        <path d="M60 72 L60 112" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="60" cy="48" r="28" fill="#9f1239"/>
+        <path d="M60 16 C40 16, 26 34, 34 54 C42 74, 78 74, 86 54 C94 34, 80 16, 60 16 Z" fill="#e11d48"/>
+        <path d="M36 42 C32 24, 54 18, 60 32 C66 18, 88 24, 84 42 C82 58, 68 68, 60 66 C52 68, 38 58, 36 42 Z" fill="#f43f5e"/>
+        <path d="M44 44 C44 30, 76 30, 76 44 C76 58, 44 62, 44 44 Z" fill="#fb7185"/>
+        <path d="M50 43 C52 34, 70 35, 69 45 C68 53, 52 54, 50 43 Z" fill="#e11d48"/>
+        <path d="M55 43 C56 38, 64 38, 64 44 C64 49, 56 49, 55 43 Z" fill="#fda4af"/>
+        <circle cx="49" cy="36" r="2.2" fill="#fff" opacity="0.85"/>
+        <circle cx="72" cy="52" r="1.6" fill="#fde68a" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">For My Sweet <span class="gradient-text">Buddy Ma'am</span> 🌹</h1>
+    <p class="hero-subtitle">
+      A little corner of the internet filled with pure respect, heartfelt student gratitude,
+      a secret surprise box, and a whole bouquet of roses just to make you smile today.
+    </p>
+    <div class="hero-buttons">
+      <a href="#secret" class="btn btn-primary"><i class="fa-solid fa-lock-open"></i> Open Secret Container</a>
+      <a href="#roses" class="btn btn-secondary"><i class="fa-solid fa-spa"></i> Gift a Rose to Ma'am</a>
+    </div>
+    <p class="hero-note">"Teachers teach lessons — but a Buddy Ma'am changes lives forever." ✨</p>
+  </header>
+
+  <section class="section" style="padding-top: 20px; padding-bottom: 30px;">
+    <div class="badges-strip">
+      <div class="badge-card">
+        <div class="icon">🌹</div>
+        <h4>Purest Heart</h4>
+        <p>Always kind, patient, and gentle even on the busiest days.</p>
+      </div>
+      <div class="badge-card">
+        <div class="icon">🤝</div>
+        <h4>True Buddy Vibe</h4>
+        <p>The rare mentor a student can laugh with and trust fully.</p>
+      </div>
+      <div class="badge-card">
+        <div class="icon">✨</div>
+        <h4>Biggest Inspiration</h4>
+        <p>Your smile and calm words make every challenge feel smaller.</p>
+      </div>
+      <div class="badge-card">
+        <div class="icon">👑</div>
+        <h4>Forever Respected</h4>
+        <p>No matter where life takes me, you'll always be my #1 Ma'am.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="thoughts" class="section">
+    <div class="section-header">
+      <span class="section-tag"><i class="fa-solid fa-feather-pointed"></i> From A Proud Student's Heart</span>
+      <h2 class="section-title">Heartfelt Love & Respect Thoughts 💗</h2>
+      <p class="section-desc">Words I might feel shy saying in class, written down straight from the heart for you, Ma'am.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-filter="all">All Thoughts</button>
+      <button class="tab-btn" data-filter="gratitude">Gratitude 🙏</button>
+      <button class="tab-btn" data-filter="buddy">Buddy Bond 🤝</button>
+      <button class="tab-btn" data-filter="respect">Respect 👑</button>
+      <button class="tab-btn" data-filter="smiles">For Your Smile 😊</button>
+    </div>
+
+    <div class="thoughts-grid" id="thoughtsGrid">
+      <article class="thought-card" data-category="buddy">
+        <div>
+          <i class="fa-solid fa-mug-hot thought-icon"></i>
+          <h3 class="thought-title">More Than Just a Teacher</h3>
+          <p class="thought-text">"You taught me from books, Ma'am, yet somehow you became the buddy whose warmth makes the hardest day feel peaceful and safe."</p>
+        </div>
+        <div class="thought-footer">
+          <span class="thought-badge">Buddy Bond</span>
+          <button class="like-btn" type="button"><i class="fa-solid fa-heart"></i> <span>Love</span></button>
+        </div>
+      </article>
+
+      <article class="thought-card" data-category="gratitude">
+        <div>
+          <i class="fa-solid fa-sun thought-icon"></i>
+          <h3 class="thought-title">Your Smile Fixes Bad Days</h3>
+          <p class="thought-text">"Even when stress hits hard or confidence fades, just seeing you smile and hearing your gentle encouragement brings back all my hope."</p>
+        </div>
+        <div class="thought-footer">
+          <span class="thought-badge">Gratitude</span>
+          <button class="like-btn" type="button"><i class="fa-solid fa-heart"></i> <span>Love</span></button>
+        </div>
+      </article>
+
+      <article class="thought-card" data-category="respect">
+        <div>
+          <i class="fa-solid fa-crown thought-icon"></i>
+          <h3 class="thought-title">Forever My Safe Place of Respect</h3>
+          <p class="thought-text">"True respect is never forced — it is earned with kindness. You earned a permanent place of honor in my heart that time can never erase."</p>
+        </div>
+        <div class="thought-footer">
+          <span class="thought-badge">Respect</span>
+          <button class="like-btn" type="button"><i class="fa-solid fa-heart"></i> <span>Love</span></button>
+        </div>
+      </article>
+
+      <article class="thought-card" data-category="smiles">
+        <div>
+          <i class="fa-solid fa-wand-magic-sparkles thought-icon"></i>
+          <h3 class="thought-title">Every Class Felt Lighter</h3>
+          <p class="thought-text">"With your friendly jokes, patience, and caring energy, learning never felt like a burden. Honestly, Ma'am, your presence is pure sunshine."</p>
+        </div>
+        <div class="thought-footer">
+          <span class="thought-badge">For Your Smile</span>
+          <button class="like-btn" type="button"><i class="fa-solid fa-heart"></i> <span>Love</span></button>
+        </div>
+      </article>
+
+      <article class="thought-card" data-category="buddy">
+        <div>
+          <i class="fa-solid fa-shield-heart thought-icon"></i>
+          <h3 class="thought-title">Thank You For Listening</h3>
+          <p class="thought-text">"So many people wait to judge, but you always listened with empathy and understood me like a true friend. I will never forget that kindness."</p>
+        </div>
+        <div class="thought-footer">
+          <span class="thought-badge">Buddy Bond</span>
+          <button class="like-btn" type="button"><i class="fa-solid fa-heart"></i> <span>Love</span></button>
+        </div>
+      </article>
+
+      <article class="thought-card" data-category="gratitude">
+        <div>
+          <i class="fa-solid fa-seedling thought-icon"></i>
+          <h3 class="thought-title">Believing In Me First</h3>
+          <p class="thought-text">"Before I even believed in my own potential, you smiled and told me I could do it. Every success I ever achieve will carry a piece of your blessings."</p>
+        </div>
+        <div class="thought-footer">
+          <span class="thought-badge">Gratitude</span>
+          <button class="like-btn" type="button"><i class="fa-solid fa-heart"></i> <span>Love</span></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="secret" class="section">
+    <div class="section-header">
+      <span class="section-tag"><i class="fa-solid fa-gift"></i> Just Between Student & Buddy Ma'am</span>
+      <h2 class="section-title">The Secret Container 🎁🔒</h2>
+      <p class="section-desc">I locked away my most honest, emotional thank-you message inside this box. Tap the seal to unlock it, Ma'am!</p>
+    </div>
+
+    <div class="secret-container-wrap">
+      <div class="secret-box" id="secretBox">
+        <div class="secret-lock-screen" id="unlockSecretBtn">
+          <div class="vault-emblem">🌹</div>
+          <h3>Secret Note For My Buddy Ma'am</h3>
+          <p>Tap the glowing rose seal below to unlock what your student really feels inside.</p>
+          <span class="btn btn-gold"><i class="fa-solid fa-key"></i> Unlock Secret Container</span>
+        </div>
+
+        <div class="secret-content" id="secretContent">
+          <div class="letter-top">
+            <span class="letter-label">🌹 Unlocked Secret Message</span>
+            <span class="letter-date" id="letterDate">With Endless Respect</span>
+          </div>
+          <h3 class="letter-heading">Dearest Buddy Ma'am,</h3>
+          <div class="letter-body">
+            <p>
+              I made this secret container because some feelings are too precious to leave unspoken.
+              In this journey as a student, I have met many teachers — but very few souls who genuinely
+              feel like warmth, comfort, and friendship all at once.
+            </p>
+            <div class="letter-highlight">
+              "Thank you for being strict when I needed discipline, gentle when I felt tired,
+              and a true buddy whenever I needed someone to simply understand me."
+            </div>
+            <p>
+              Please promise me one thing, Ma'am: never stop smiling that bright, joyful smile of yours.
+              Never doubt how deeply appreciated, respected, and loved you are by your students.
+              Whenever you have a tiring day, remember there is a student out here praying for your
+              happiness, peace, and endless success.
+            </p>
+            <p>
+              You deserve a garden full of roses every single day — not just for what you teach,
+              but for the genuinely wonderful human being you are.
+            </p>
+
+            <!-- 4 Special Shayari Cards -->
+            <div class="shayari-block">
+              <h4 class="shayari-title">🌹 4 Special Shayari For My Buddy Ma'am 🌹</h4>
+              <div class="shayari-grid">
+                <div class="shayari-card">
+                  <span class="shayari-num">Shayari 1 • Buddy Bond</span>
+                  <p>
+                    Kitabon ne toh sirf sabak sikhaye humein,<br>
+                    Zindagi jeene ka hunar aapse seekha hai Ma'am,<br>
+                    Teacher toh bahut dekhe is safar mein humne,<br>
+                    Par dost jaisa dil sirf aapse paya hai Ma'am. 🌹
+                  </p>
+                </div>
+
+                <div class="shayari-card">
+                  <span class="shayari-num">Shayari 2 • Your Smile</span>
+                  <p>
+                    Aapki muskaan mein kuch alag hi sukoon hai,<br>
+                    Jo thake hue mann ko bhi halka kar deti hai,<br>
+                    Rooth jaye agar waqt bhi humse kabhi,<br>
+                    Aapki ek shaabash sab theek kar deti hai. ✨
+                  </p>
+                </div>
+
+                <div class="shayari-card">
+                  <span class="shayari-num">Shayari 3 • Respect</span>
+                  <p>
+                    Gulaab toh ek din murjha bhi jate hain,<br>
+                    Par aapki seekh hamesha mehekti rahegi,<br>
+                    Chahe kitne hi aage nikal jayein hum kal,<br>
+                    Aapki izzat is dil mein sada sajti rahegi. 💗
+                  </p>
+                </div>
+
+                <div class="shayari-card">
+                  <span class="shayari-num">Shayari 4 • Gratitude</span>
+                  <p>
+                    Na sirf sikhaya aapne padhai ka rasta,<br>
+                    Balki har mushkil mein saath nibhana bhi sikhaya,<br>
+                    Shukriya Ma'am, sirf teacher nahi ek Buddy bankar,<br>
+                    Mere chehre par hamesha muskaan laaya. 🎓🌹
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="letter-signature">
+              Always proud to be your student,<br>
+              <strong>Your Grateful Student & Forever Buddy 🌹💗</strong>
+            </p>
+          </div>
+          <div class="secret-actions">
+            <button type="button" class="btn-letter-close" id="lockSecretBtn"><i class="fa-solid fa-lock"></i> Close Secret Box</button>
+            <button type="button" class="btn btn-primary" id="showerRosesBtn">🌹 Shower Roses For Ma'am</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roses" class="section">
+    <div class="section-header">
+      <span class="section-tag"><i class="fa-solid fa-spa"></i> Little Interactive Surprises</span>
+      <h2 class="section-title">A Rose Bouquet & Smile Jar For You 🌹</h2>
+      <p class="section-desc">Tap to bloom roses for Ma'am and pull a happy note whenever you want a quick smile.</p>
+    </div>
+
+    <div class="interactive-grid">
+      <div class="panel-card">
+        <div>
+          <h3>🌹 Ma'am's Virtual Rose Bouquet</h3>
+          <p class="subtitle">Every tap adds a fresh rose with a reason you're amazing!</p>
+          <div class="bouquet-stage" id="bouquetStage"><span class="bloomed-rose">🌹</span></div>
+          <div class="rose-reason" id="roseReasonText">"Rose #1: For your kind heart that always cares!"</div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" id="addRoseBtn" style="width: 100%;">
+            <i class="fa-solid fa-plus"></i> Give Another Rose to Ma'am 🌹
+          </button>
+          <p class="rose-stats">Total Roses Gifted Today: <strong id="roseCounter">1</strong> 💐</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div>
+          <h3>🫙 Jar of Happy Thoughts</h3>
+          <p class="subtitle">Tap the glowing jar whenever you want a warm smile!</p>
+          <div class="jar-svg-wrap" id="smileJarBtn" title="Tap the jar!">
+            <svg viewBox="0 0 110 130" width="106" height="126" aria-label="Magic Happy Jar">
+              <rect x="28" y="8" width="54" height="14" rx="6" fill="#fbbf24"/>
+              <rect x="33" y="20" width="44" height="8" rx="3" fill="#d97706"/>
+              <path d="M26 28 Q16 36 16 56 L16 104 Q16 122 36 122 L74 122 Q94 122 94 104 L94 56 Q94 36 84 28 Z" fill="rgba(255,255,255,0.09)" stroke="#ffb3c6" stroke-width="3"/>
+              <rect x="28" y="88" width="22" height="11" rx="5.5" fill="#ff5c8a" transform="rotate(-14 39 93)"/>
+              <rect x="52" y="92" width="22" height="11" rx="5.5" fill="#fbbf24" transform="rotate(18 63 97)"/>
+              <rect x="39" y="72" width="22" height="11" rx="5.5" fill="#fb7185" transform="rotate(26 50 77)"/>
+              <rect x="60" y="66" width="20" height="11" rx="5.5" fill="#f472b6" transform="rotate(-22 70 71)"/>
+              <rect x="27" y="60" width="20" height="10" rx="5" fill="#fde68a" transform="rotate(12 37 65)"/>
+              <path d="M27 42 Q24 68 27 98" stroke="rgba(255,255,255,0.35)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="jar-output" id="jarOutput">"Tap the jar above to pull a happy note made for your smile, Ma'am!"</div>
+        </div>
+        <button type="button" class="btn btn-gold" id="pickSmileNoteBtn" style="width: 100%;">
+          <i class="fa-solid fa-star"></i> Open a Happy Note ✨
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="smile-banner">
+      <h2>Hope This Made You Smile Very Happy, Ma'am! 😊🌹</h2>
+      <p>
+        Whenever life gets hectic, come back here, unlock your secret box, collect your roses,
+        and remember how deeply you are respected and cherished by your student.
+      </p>
+      <div class="smile-buttons">
+        <button type="button" class="btn btn-primary" id="veryHappyBtn">🥰 Yes, I'm Smiling Very Happy!</button>
+        <button type="button" class="btn btn-secondary" id="bigRespectBtn">🙏 Send Student Blessings & Clap</button>
+      </div>
+      <div class="smile-status" id="smileStatus"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="roses-line">🌹 ✨ 💗 ✨ 🌹</div>
+    <p>Crafted with endless respect & gratitude for <strong>My Buddy Ma'am</strong></p>
+    <p style="margin-top: 6px; font-size: 0.85rem;">From a proud student who will always cheer for your happiness 🎓</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('petalsCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const petalColors = [
+        'rgba(225, 29, 72, 0.55)',
+        'rgba(255, 92, 138, 0.5)',
+        'rgba(251, 113, 133, 0.45)',
+        'rgba(255, 179, 198, 0.4)',
+        'rgba(251, 191, 36, 0.35)'
+      ];
+
+      const petals = Array.from({ length: 34 }, () => createPetal(true));
+
+      function createPetal(randomY = false) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -20,
+          size: Math.random() * 8 + 6,
+          speedY: Math.random() * 1.1 + 0.45,
+          swayAmp: Math.random() * 1.4 + 0.4,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)]
+        };
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.6, p.size * 0.9, p.size * 0.7, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.7, -p.size * 0.9, -p.size * 0.6, 0, -p.size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animatePetals() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.y += p.speedY;
+          p.x += Math.sin(p.angle * 1.4) * p.swayAmp;
+          p.angle += p.spin;
+          if (p.y > height + 25) petals[i] = createPetal(false);
+          drawPetal(p);
+        }
+        requestAnimationFrame(animatePetals);
+      }
+      animatePetals();
+
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      function fireBurst(originX = window.innerWidth / 2, originY = window.innerHeight * 0.55, emojis = ['🌹', '💗', '✨', '🌸', '💖'], count = 22) {
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.position = 'fixed';
+          el.style.left = `${originX}px`;
+          el.style.top = `${originY}px`;
+          el.style.fontSize = `${Math.random() * 16 + 18}px`;
+          el.style.pointerEvents = 'none';
+          el.style.zIndex = '1000';
+          el.style.transition = 'transform 1.35s cubic-bezier(0.12, 0.8, 0.3, 1), opacity 1.35s ease-out';
+          document.body.appendChild(el);
+
+          const dx = (Math.random() - 0.5) * 340;
+          const dy = -(Math.random() * 280 + 80);
+          const rot = (Math.random() - 0.5) * 200;
+
+          requestAnimationFrame(() => {
+            el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${Math.random() * 0.5 + 0.85})`;
+            el.style.opacity = '0';
+          });
+          setTimeout(() => el.remove(), 1450);
+        }
+      }
+
+      document.getElementById('heroRose').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        fireBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['🌹', '✨', '💖', '🌸'], 24);
+        showToast("🌹 Fresh glowing rose blooming just for you, Buddy Ma'am!");
+      });
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('.thought-card');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      document.querySelectorAll('.like-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const liked = btn.classList.toggle('liked');
+          btn.querySelector('span').textContent = liked ? 'Loved' : 'Love';
+          if (liked) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            fireBurst(rect.left + rect.width / 2, rect.top, ['💗', '🌹', '✨'], 8);
+          }
+        });
+      });
+
+      const secretBox = document.getElementById('secretBox');
+      const dateEl = document.getElementById('letterDate');
+      dateEl.textContent = `Opened with love • ${new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}`;
+
+      document.getElementById('unlockSecretBtn').addEventListener('click', () => {
+        secretBox.classList.add('unlocked');
+        const rect = secretBox.getBoundingClientRect();
+        fireBurst(rect.left + rect.width / 2, rect.top + 120, ['🌹', '🎁', '✨', '💖', '🌸'], 30);
+        showToast("🎁 Secret Container unlocked for My Buddy Ma'am!");
+      });
+
+      document.getElementById('lockSecretBtn').addEventListener('click', () => {
+        secretBox.classList.remove('unlocked');
+        showToast('🔒 Secret Container safely sealed again.');
+      });
+
+      document.getElementById('showerRosesBtn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        fireBurst(rect.left + rect.width / 2, rect.top, ['🌹', '🌹', '💐', '✨', '💗'], 28);
+        showToast("🌹 A whole shower of roses for the best Ma'am!");
+      });
+
+      const roseReasons = [
+        'For your kind heart that always cares!',
+        'For your warm smile that lights up the entire room!',
+        "For being the coolest Buddy Ma'am ever!",
+        'For your endless patience when students ask silly doubts!',
+        'For believing in me even when I doubted myself!',
+        'For the genuine respect you effortlessly inspire!',
+        'For turning ordinary days into happy memories!',
+        'For always listening with empathy and wisdom!',
+        'For radiating calm, positivity, and grace!',
+        'Because you simply deserve a million roses every day!'
+      ];
+
+      let roseCount = 1;
+      const bouquetStage = document.getElementById('bouquetStage');
+      const roseReasonText = document.getElementById('roseReasonText');
+      const roseCounter = document.getElementById('roseCounter');
+      const navRoseCount = document.getElementById('navRoseCount');
+
+      function addRose(sourceEl) {
+        roseCount++;
+        roseCounter.textContent = roseCount;
+        navRoseCount.textContent = roseCount;
+        if (bouquetStage.children.length < 18) {
+          const span = document.createElement('span');
+          span.className = 'bloomed-rose';
+          span.textContent = roseCount % 5 === 0 ? '💐' : '🌹';
+          bouquetStage.appendChild(span);
+        }
+        roseReasonText.textContent = `"Rose #${roseCount}: ${roseReasons[(roseCount - 1) % roseReasons.length]}"`;
+        const rect = sourceEl.getBoundingClientRect();
+        fireBurst(rect.left + rect.width / 2, rect.top, ['🌹', '🌸', '✨'], 12);
+        showToast(`🌹 Rose #${roseCount} gifted to Buddy Ma'am!`);
+      }
+
+      document.getElementById('addRoseBtn').addEventListener('click', (e) => addRose(e.currentTarget));
+      document.getElementById('quickRoseBtn').addEventListener('click', (e) => {
+        addRose(e.currentTarget);
+        document.getElementById('roses').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const happyNotes = [
+        "You make the world gentler just by being yourself, Buddy Ma'am! 🌹",
+        'Friendly reminder: Take a deep breath, smile wide, and know your student is super proud of you! ✨',
+        'If kindness had a face, it would look just like your smile when you encourage us. 😊',
+        "No stressful day is stronger than your grace and warmth. You've got this, Ma'am! 💪💗",
+        "Your advice hits differently — like a teacher's wisdom wrapped inside a best friend's care. 🤝",
+        'You are the kind of mentor students remember with a huge smile even 20 years later! 🎓',
+        'May your tea always stay warm, your worries stay tiny, and your happiness multiply forever! ☕🌸',
+        "Today's special award goes to: The Most Wonderful Buddy Ma'am in the Universe! 🏆🌹"
+      ];
+
+      let lastHappyIdx = -1;
+      const jarOutput = document.getElementById('jarOutput');
+
+      function drawHappyNote(sourceEl) {
+        let idx;
+        do { idx = Math.floor(Math.random() * happyNotes.length); } while (idx === lastHappyIdx && happyNotes.length > 1);
+        lastHappyIdx = idx;
+        jarOutput.style.opacity = '0';
+        jarOutput.style.transform = 'translateY(8px)';
+        setTimeout(() => {
+          jarOutput.textContent = `"${happyNotes[idx]}"`;
+          jarOutput.style.opacity = '1';
+          jarOutput.style.transform = 'translateY(0)';
+          const rect = sourceEl.getBoundingClientRect();
+          fireBurst(rect.left + rect.width / 2, rect.top, ['✨', '💛', '🌹', '😊'], 14);
+        }, 200);
+      }
+
+      document.getElementById('smileJarBtn').addEventListener('click', (e) => drawHappyNote(e.currentTarget));
+      document.getElementById('pickSmileNoteBtn').addEventListener('click', (e) => drawHappyNote(e.currentTarget));
+
+      const smileStatus = document.getElementById('smileStatus');
+      document.getElementById('veryHappyBtn').addEventListener('click', () => {
+        smileStatus.textContent = "Yay!! Seeing you smile just made your student's entire day! 🎉🌹💗";
+        fireBurst(window.innerWidth * 0.3, window.innerHeight * 0.65, ['🌹', '🥳', '💖', '✨', '🌸'], 22);
+        fireBurst(window.innerWidth * 0.7, window.innerHeight * 0.65, ['💐', '😊', '💗', '⭐', '🌹'], 22);
+        showToast("🎉 Mission accomplished: Buddy Ma'am is smiling very happy!");
+      });
+
+      document.getElementById('bigRespectBtn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        smileStatus.textContent = "Standing ovation & infinite respect for you, Ma'am! 👏🙏✨";
+        fireBurst(rect.left + rect.width / 2, rect.top, ['🙏', '👏', '🌹', '⭐', '💛'], 24);
+        showToast("🙏 Respect & warmest wishes sent to Buddy Ma'am!");
+      });
+    });
+  </script>
+  <div style="text-align: center;">
+  <img src="buddy.jpg.jpeg" alt="buddy pic" width="250">
+  </div>
+  <div style="text-align: center; margin: 20px;">
+    <audio id="bgmusic" autoplay loop controls>
+      <source src="song.jpg.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+      window.addEventListener("load",function(){
+        const music = document.getElementById("bgmusic");
+        music.plau().catch(() =>{
+          console.log("browser requires a user click to play music.");
+        });
+
+      });
+    </script>
+    <button onclick="document.getElementById('bgmusic').play()"
+    this.style.display="'none">
+    ❤️  tap to Open❤️
+    </button>
+  </div>
+</body>
+</html>
